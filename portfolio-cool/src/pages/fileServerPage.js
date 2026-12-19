@@ -15,16 +15,16 @@ export function FileServerPage() {
     const [files, setFiles] = useState([])
     const [folders, setFolders] = useState([])
     const [currentDirectory, setCurrentDirectory] = useState({ folderId: 1, fatherId: null }) // [convention] 1 is root folder, following numbers are other folders, 0 and negative means nothing
-
+    const [progressBar, setProgressBar] = useState("")
     const [fileServerClient, setFileServerClient] = useState(new FileServerCLient(process.env.REACT_APP_FILESERVER_IP, process.env.REACT_APP_FILESERVER_PORT))
 
 
     useEffect(() => {
-        let control = {directoryChanged: false}
+        let control = { directoryChanged: false }
 
         const interval = setInterval(() => {
             getFilesAndFoldersOnCurrentDirectory(control)
-        },2000)
+        }, 2000)
         return () => {
             control.directoryChanged = true;
             clearInterval(interval);
@@ -33,7 +33,7 @@ export function FileServerPage() {
 
     useEffect(() => {
         if (!file) return
-        updateFilesAndFoldersOnResolve(fileServerClient.sendFile(file, currentDirectory.folderId))
+        updateFilesAndFoldersOnResolve(fileServerClient.sendFile(file, currentDirectory.folderId, setProgressBar))
     }, [file])
 
 
@@ -44,7 +44,7 @@ export function FileServerPage() {
 
 
     useEffect(() => {
-        getFilesAndFoldersOnCurrentDirectory({directoryChanged: false})
+        getFilesAndFoldersOnCurrentDirectory({ directoryChanged: false })
     }, [currentDirectory])
 
     const getFilesAndFoldersOnCurrentDirectory = async (control) => {
@@ -59,8 +59,8 @@ export function FileServerPage() {
 
     const updateFilesAndFoldersOnResolve = async (promise) => {
         const resolve = await promise
-        
-        getFilesAndFoldersOnCurrentDirectory({directoryChanged: false})
+
+        getFilesAndFoldersOnCurrentDirectory({ directoryChanged: false })
     }
 
 
@@ -81,12 +81,26 @@ export function FileServerPage() {
                 <FilesDisplayer></FilesDisplayer>
                 <div className="fileServerPageButtonsContainer">
                     <div className="fileServerPageButtons">
-                    <FileReader></FileReader>
-                    <FolderCreator></FolderCreator>
-                                        </div>
+                        <FileReader></FileReader>
+                        <FolderCreator></FolderCreator>
+                    </div>
 
                 </div>
-                
+                { progressBar ? 
+                <div className="progressBarContainer">
+                    <div className="progressBarInfo">
+                        <span>Uploading...</span>
+                        <span>{progressBar}%</span>
+                    </div>
+
+                    <div className="progressBar">
+                        <div
+                            className="progressBarFill"
+                            style={{ width: `${progressBar}%` }}
+                        />
+                    </div>
+                </div> : <></>
+                }
             </div>
         </ftpContext.Provider>
     </>

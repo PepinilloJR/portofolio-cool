@@ -102,13 +102,14 @@ export class FileServerCLient {
         }
     }
 
-    async sendFile(file, folderId) {
+    async sendFile(file, folderId, progressBarSetter) {
         const bufferSize = 1024 * 1024 * 20
         for (let i = 0; i < file.size; i += bufferSize) {
 
             //const chunk = this.chunkFile(file, bufferSize, i)
             const chunk = file.slice(i, bufferSize + i)
             //const buffer = await chunk.arrayBuffer()
+
             try {
                 const request = await fetch(`http://${this.hostname}:${this.port}/files`, {
                     method: "POST",
@@ -124,7 +125,7 @@ export class FileServerCLient {
                 })
 
                 const response = await request.json()
-
+                progressBarSetter(Math.round((response.currentSize / file.size) * 100))
                 console.log(response)
             } catch (error) {
                 console.log(error.message)
@@ -134,6 +135,8 @@ export class FileServerCLient {
             }
         }
         console.log("se termino la subida")
+        progressBarSetter(null)
+
     }
 
     async getFilesByFolder(folderId) {

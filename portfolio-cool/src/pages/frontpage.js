@@ -8,11 +8,15 @@ import { Picture } from '../components/picture'
 import { SkillSet } from '../components/skillset'
 import { Terminal } from '../components/terminal'
 import { IoTerminal } from "react-icons/io5";
+import { FaServer } from "react-icons/fa";
 import { RufusController } from '../rufus/rufusController'
+import { useNavigate } from 'react-router'
 export function FrontPage() {
 
     const [terminalOpen, setTerminalOpen] = useState(false)
     const [terminalBuffer, setTerminalBuffer] = useState([])
+
+    let navigate = useNavigate();
 
     return <>
         <frontPageContext.Provider value={{
@@ -36,6 +40,13 @@ export function FrontPage() {
                     setTerminalOpen(!terminalOpen)}
                 } className={terminalOpen ? 'terminalButtonOn' : 'terminalButtonOff'}>
                     <IoTerminal className='terminalIcon'></IoTerminal>
+                </div>
+
+                <div onClick={() => {
+                    navigate("/ftp")
+                    }
+                } className="fileServerButton">
+                    <FaServer className='terminalIcon'></FaServer>
                 </div>
 
                 {terminalOpen ? <Terminal bufferOutputSetter={setTerminalBuffer}></Terminal> : <></> }
