@@ -18,7 +18,6 @@ export function FileServerPage() {
 
     const [fileServerClient, setFileServerClient] = useState(new FileServerCLient(process.env.REACT_APP_FILESERVER_IP, process.env.REACT_APP_FILESERVER_PORT))
 
-
     useEffect(() => {
         let control = {directoryChanged: false}
 

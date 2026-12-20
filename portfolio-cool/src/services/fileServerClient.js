@@ -32,7 +32,8 @@ export class FileServerCLient {
                 const request = await fetch(`http://${this.hostname}:${this.port}/files/download/${fileId}`, {
                     method: "GET",
                     headers: {
-                        "X-Current-Bytes": `${currentBytesRead}`
+                        "X-Current-Bytes": `${currentBytesRead}`,
+                        "bearer": `${Window.localStorage.getItem('authToken')}`
                     }
                 })
 
@@ -91,6 +92,7 @@ export class FileServerCLient {
                 headers: {
                     "Content-Type": "application/json",
                     "Father-Id": `${fatherId}`,
+                    "bearer": `${Window.localStorage.getItem('authToken')}`
                 }
             })
 
@@ -119,7 +121,8 @@ export class FileServerCLient {
                         "X-Folder-Id": `${folderId}`,
                         "X-File-Type": "",
                         "X-File-Name": encodeURIComponent(file.name),
-                        "X-Is-First-Chunk": `${i === 0}`
+                        "X-Is-First-Chunk": `${i === 0}`,
+                        "bearer": `${Window.localStorage.getItem('authToken')}`
                     }
                 })
 
@@ -139,7 +142,10 @@ export class FileServerCLient {
     async getFilesByFolder(folderId) {
         try {
             const request = await fetch(`http://${this.hostname}:${this.port}/files/folder/${folderId}`, {
-                method: "GET"
+                method: "GET",
+                headers: {
+                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                }
             })
 
             const response = await request.json()
@@ -152,7 +158,10 @@ export class FileServerCLient {
     async getFoldersByFolder(folderId) {
         try {
             const request = await fetch(`http://${this.hostname}:${this.port}/folders/father/${folderId}`, {
-                method: "GET"
+                method: "GET",
+                headers: {
+                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                }
             })
 
             const response = await request.json()
@@ -165,7 +174,10 @@ export class FileServerCLient {
     async getFolderById(folderId) {
         try {
             const request = await fetch(`http://${this.hostname}:${this.port}/folders/${folderId}`, {
-                method: "GET"
+                method: "GET",
+                headers: {
+                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                }
             })
 
             const response = await request.json()
