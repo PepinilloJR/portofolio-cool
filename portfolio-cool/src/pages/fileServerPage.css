@@ -29,3 +29,35 @@
     border-bottom-left-radius: 2%;
     border-bottom-right-radius: 2%;
 }
+
+.progressBarContainer {
+    width: 500px;
+    margin: 20px auto;
+    color: #ddd;
+}
+
+.progressBarInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+
+    font-size: 14px;
+}
+
+.progressBar {
+    width: 100%;
+    height: 10px;
+
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    background-color: #4f46e5;
+
+    border-radius: 10px;
+
+    transition: width 0.2s ease;
+}
