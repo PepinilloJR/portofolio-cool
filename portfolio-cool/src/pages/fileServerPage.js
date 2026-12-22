@@ -5,7 +5,7 @@ import { FileServerCLient, FtpCLient, ftpClient } from "../services/fileServerCl
 import { FilesDisplayer } from "../components/fileServer/filesDisplayer"
 import { FolderCreator } from "../components/fileServer/folderCreator"
 import { FolderNavigator } from "../components/fileServer/folderNavigator"
-
+import { LoginMenu } from "../components/fileServer/session"
 import "./fileServerPage.css"
 
 export function FileServerPage() {
@@ -17,6 +17,7 @@ export function FileServerPage() {
     const [currentDirectory, setCurrentDirectory] = useState({ folderId: 1, fatherId: null }) // [convention] 1 is root folder, following numbers are other folders, 0 and negative means nothing
     const [progressBar, setProgressBar] = useState("")
     const [fileServerClient, setFileServerClient] = useState(new FileServerCLient(process.env.REACT_APP_FILESERVER_IP, process.env.REACT_APP_FILESERVER_PORT))
+    const [loggedIn, setLoggedIn] = useState(false)
 
     useEffect(() => {
         let control = { directoryChanged: false }
@@ -73,9 +74,12 @@ export function FileServerPage() {
             setFolders,
             currentDirectory,
             setCurrentDirectory,
-            fileServerClient
+            fileServerClient,
+            loggedIn,
+            setLoggedIn
         }}>
             <div className="fileServerPageContainer">
+                <LoginMenu></LoginMenu> 
                 <FolderNavigator></FolderNavigator>
                 <FilesDisplayer></FilesDisplayer>
                 <div className="fileServerPageButtonsContainer">

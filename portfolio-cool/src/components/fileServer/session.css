@@ -1,0 +1,67 @@
+.loginContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;   
+    margin: 0;
+    padding: 0;
+    background-color: rgba(57, 109, 178, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loginBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(15vw + 15vh);
+    height: calc(15vw + 15vh);
+    background-color: rgb(4, 0, 65);
+    padding: calc(2vh + 2vw);
+    border-radius: calc(0.5vh + 0.5vw);
+    box-shadow: none;
+}
+
+.loginInput {
+    font-size: calc(0.8vh + 0.8vw);
+    margin: calc(0.5vh + 0.5vw) 0;
+    padding: calc(0.5vh + 0.5vw);
+    border: none;
+    border-radius: calc(0.5vh + 0.5vw);
+    width: calc(10vw + 10vh);;
+    background-color: rgba(2, 64, 138, 0.8);
+    color: rgb(0, 214, 222);
+}
+
+.loginInput:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.loginButton {
+    font-size: calc(1vh + 1vw);
+    margin: calc(0.5vh + 0.5vw) 0;
+    padding: calc(0.5vh + 0.5vw);
+    border: none;
+    border-radius: calc(0.5vh + 0.5vw);
+    width: calc(5vw + 5vh);;
+    background-color: rgba(21, 0, 255, 0.8);
+    color: rgb(238, 252, 255);
+    cursor: pointer;
+}
+
+.loginTitle {
+    font-size: calc(1vh + 1vw);
+    margin-bottom: calc(1vh + 1vw);
+    color: rgb(0, 214, 222);
+}
+
+.loginSubtitle {
+    font-size: calc(0.8vh + 0.8vw);
+    margin-top: calc(1vh + 1vw);
+    color: rgb(0, 214, 222);
+}

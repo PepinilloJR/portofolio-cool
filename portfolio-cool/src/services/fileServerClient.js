@@ -6,6 +6,16 @@ export class FileServerCLient {
         this.port = port
     }
 
+    getCsrfToken() {
+        const cookie = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("XSRF-TOKEN="));
+
+        return cookie
+            ? decodeURIComponent(cookie.substring("XSRF-TOKEN=".length))
+            : null;
+    }
+
 
     chunkFile(file, bufferSize, lastPos) {
         const fileLength = file.size
@@ -28,12 +38,13 @@ export class FileServerCLient {
         while (!fileCompleted) {
 
             try {
-                
+
                 const request = await fetch(`http://${this.hostname}:${this.port}/files/download/${fileId}`, {
                     method: "GET",
                     headers: {
                         "X-Current-Bytes": `${currentBytesRead}`,
-                        "bearer": `${Window.localStorage.getItem('authToken')}`
+                        "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                        "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                     }
                 })
 
@@ -60,7 +71,7 @@ export class FileServerCLient {
                         fileCompleted = true
                         await writter.abort(e)
                     }
-                            
+
 
 
                 }
@@ -92,7 +103,8 @@ export class FileServerCLient {
                 headers: {
                     "Content-Type": "application/json",
                     "Father-Id": `${fatherId}`,
-                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                    "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                    "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                 }
             })
 
@@ -123,7 +135,8 @@ export class FileServerCLient {
                         "X-File-Type": "",
                         "X-File-Name": encodeURIComponent(file.name),
                         "X-Is-First-Chunk": `${i === 0}`,
-                        "bearer": `${Window.localStorage.getItem('authToken')}`
+                        "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                        "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                     }
                 })
 
@@ -147,7 +160,8 @@ export class FileServerCLient {
             const request = await fetch(`http://${this.hostname}:${this.port}/files/folder/${folderId}`, {
                 method: "GET",
                 headers: {
-                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                    "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                    "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                 }
             })
 
@@ -163,7 +177,8 @@ export class FileServerCLient {
             const request = await fetch(`http://${this.hostname}:${this.port}/folders/father/${folderId}`, {
                 method: "GET",
                 headers: {
-                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                    "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                    "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                 }
             })
 
@@ -179,7 +194,8 @@ export class FileServerCLient {
             const request = await fetch(`http://${this.hostname}:${this.port}/folders/${folderId}`, {
                 method: "GET",
                 headers: {
-                    "bearer": `${Window.localStorage.getItem('authToken')}`
+                    "Authorization": `Bearer ${localStorage.getItem('authToken')}`,
+                    "X-XSRF-TOKEN": `${this.getCsrfToken()}`
                 }
             })
 

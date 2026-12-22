@@ -26,7 +26,9 @@ export function FilesDisplayer() {
                     return <div key={key} onClick={() => {
                         //fileServerClient.downloadFile(f.id, f.name)
                     }} className="file">
-                        <a href={`http://${fileServerClient.hostname}:${fileServerClient.port}/files/download/${f.id}`}><FaFileAlt className="fileIcon"></FaFileAlt></a>
+                        <a href={`http://${fileServerClient.hostname}:${fileServerClient.port}/files/download/${f.id}`}
+                        download={f.name}
+                        ><FaFileAlt className="fileIcon"></FaFileAlt></a>
                         <p className="fileTitle">{f.name}</p>
                     </div>
 

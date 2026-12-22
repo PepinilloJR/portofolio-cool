@@ -17,7 +17,7 @@ export function RufusController() {
 
         const x = e.clientX
         const y = e.clientY
-        const { width } = rufusRef.current.getBoundingClientRect()
+        const { width } = rufusRef?.current?.getBoundingClientRect()
 
         const offsetY = window.scrollY
         const offsetX = width / 2
@@ -35,7 +35,7 @@ export function RufusController() {
         const viewPortX = window.innerWidth + window.scrollX
         const viewPortY = window.innerHeight + window.scrollY
 
-        const { width, height } = rufusRef.current.getBoundingClientRect()
+        const { width, height } = rufusRef?.current?.getBoundingClientRect()
 
         const totalX = x + width
         const totalY = y + height
